@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PtoolKit API Reference - NonStop Server Python Toolkit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- サイドバーナビゲーション -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-tools"></i> PtoolKit</h1>
+                <p class="version">Version 1.0.0</p>
+            </div>
+            
+            <div class="nav-section">
+                <h3><i class="fas fa-home"></i> 概要</h3>
+                <ul>
+                    <li><a href="#overview">概要</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3><i class="fas fa-cogs"></i> クラス</h3>
+                <ul>
+                    <li><a href="#tsmp-server">TsmpServer</a></li>
+                    <li><a href="#receive">RECEIVE</a></li>
+                    <li><a href="#enscribe">Enscribe</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#current">Current</a></li>
+                    <li><a href="#tacl">TACL</a></li>
+                    <li><a href="#sqlmp">SQLMP</a></li>
+                </ul>
+            </div>
+            
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>PtoolKit API Reference</h1>
+                <p>NonStop Serverの機能をPythonから利用するための総合的なライブラリ</p>
+            </header>
+
+            <!-- 概要セクション -->
+            <section id="overview" class="content-section">
+                <h2><i class="fas fa-info-circle"></i> 概要</h2>
+                <div class="card">
+                    <p>PtoolKitは、NonStop Serverの機能をPythonから利用するための総合的なライブラリです。</p>
+                    
+                    <h3>主な機能</h3>
+                    <ul>
+                        <li><strong>PATHSEND通信</strong>: TsmpServerクラスによるPATHMONサーバーとの通信</li>
+                        <li><strong>RECEIVE処理</strong>: $RECEIVEファイルの操作とメッセージ処理</li>
+                        <li><strong>Enscribe操作</strong>: Enscribeファイルの読み書き</li>
+                        <li><strong>プロセス間通信</strong>: ProcessクラスによるWRITEREADプロセス間通信</li>
+                        <li><strong>トランザクション管理</strong>: Currentクラスによるトランザクション制御</li>
+                        <li><strong>SQL/MP実行</strong>: SQLMPクラスによるSQLCIを使用したSQL/MPクエリ実行（実装中）</li>
+                        <li><strong>TACL操作</strong>: TACLクラスによるTACLコマンド、プログラム、マクロの実行</li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- TsmpServerクラスセクション -->
+            <section id="tsmp-server" class="content-section">
+                <h2><i class="fas fa-server"></i> TsmpServer クラス</h2>
+                <div class="card">
+                    <p>PATHMONサーバーとの通信を行うクラスです。PATHSENDプロシージャコールを使用してサーバーとメッセージをやり取りします。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>TsmpServer(pathmon_name, server_name)</code>
+                    </div>
+                    <ul>
+                        <li><strong>pathmon_name</strong> (str): PATHMONの名前</li>
+                        <li><strong>server_name</strong> (str): サーバーの名前</li>
+                    </ul>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>setTimeout(timeout)</h4>
+                        <p>タイムアウト時間を設定します。</p>
+                        <ul>
+                            <li><strong>timeout</strong> (int): タイムアウト時間（1/100秒）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>TypeError</strong>: timeoutが整数でない場合</li>
+                            <li><strong>ValueError</strong>: timeoutが負の値の場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>service(send_message, max_response_length=1024)</h4>
+                        <p>サーバーにメッセージを送信し、応答を受信します。</p>
+                        <ul>
+                            <li><strong>send_message</strong> (bytes): 送信するデータ</li>
+                            <li><strong>max_response_length</strong> (int, optional): 最大応答長（デフォルト: 1024）</li>
+                            <li><strong>戻り値</strong>: サーバーからの応答（bytes）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>TypeError</strong>: パラメータの型が正しくない場合</li>
+                            <li><strong>RuntimeError</strong>: PATHSEND実行中にエラーが発生した場合</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECEIVEクラスセクション -->
+            <section id="receive" class="content-section">
+                <h2><i class="fas fa-envelope"></i> RECEIVE クラス</h2>
+                <div class="card">
+                    <p>$RECEIVEファイルを操作するためのクラスです。メッセージの受信、応答の送信、システムメッセージの自動処理を行います。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>RECEIVE()</code>
+                    </div>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>open()</h4>
+                        <p>$RECEIVEファイルをオープンします。</p>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: $RECEIVEファイルのオープンに失敗した場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>read(max_length=1024)</h4>
+                        <p>$RECEIVEからメッセージを読み取ります。</p>
+                        <ul>
+                            <li><strong>max_length</strong> (int): 読み取る最大バイト数（デフォルト: 1024）</li>
+                            <li><strong>戻り値</strong>: 読み取ったデータ（bytes）または None（自プロセスのオープナ数が0になった場合）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>TypeError</strong>: max_lengthが整数でない場合</li>
+                            <li><strong>ValueError</strong>: max_lengthが0以下の場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>reply(data)</h4>
+                        <p>$RECEIVEへ応答を返します。</p>
+                        <ul>
+                            <li><strong>data</strong> (bytes/str): 送信するデータ</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>TypeError</strong>: dataがbytes型でない場合</li>
+                            <li><strong>RuntimeError</strong>: 送信に失敗した場合</li>
+                    </ul>
+                </div>
+                    
+                    <div class="method-doc">
+                        <h4>close()</h4>
+                        <p>$RECEIVEファイルをクローズします。</p>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: クローズに失敗した場合</li>
+                    </ul>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- Enscribeクラスセクション -->
+            <section id="enscribe" class="content-section">
+                <h2><i class="fas fa-database"></i> Enscribe クラス</h2>
+                <div class="card">
+                    <p>Enscribeファイルの読み書きを行うクラスです。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>Enscribe(filename)</code>
+                    </div>
+                    <ul>
+                        <li><strong>filename</strong> (str): Enscribeファイル名</li>
+                    </ul>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>open()</h4>
+                        <p>Enscribeファイルをオープンします。</p>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルが既にオープンしている場合</li>
+                            <li><strong>RuntimeError</strong>: Enscribeファイルのオープンに失敗した場合（filenumが-1のまま）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>key_position(key)</h4>
+                        <p>キーポジションを設定します。</p>
+                        <ul>
+                            <li><strong>key</strong> (Union[str, bytes]): 位置を設定するキー</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>read(max_length)</h4>
+                        <p>レコードを読み取ります。</p>
+                        <ul>
+                            <li><strong>max_length</strong> (int): 最大メッセージ長</li>
+                            <li><strong>戻り値</strong>: 読み取ったデータ（bytes）または None</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>read_update_lock(max_length)</h4>
+                        <p>ロック付きでレコードを読み取ります。</p>
+                        <ul>
+                            <li><strong>max_length</strong> (int): 最大メッセージ長</li>
+                            <li><strong>戻り値</strong>: 読み取ったデータ（bytes）または None</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>write(data)</h4>
+                        <p>レコードを書き込みます。</p>
+                        <ul>
+                            <li><strong>data</strong> (Union[str, bytes]): 書き込むデータ</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>write_update_unlock(data)</h4>
+                        <p>レコードを更新してアンロックします。</p>
+                        <ul>
+                            <li><strong>data</strong> (Union[str, bytes]): 書き込むデータ</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>delete()</h4>
+                        <p>レコードを削除します。</p>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>get_last_call_status()</h4>
+                        <p>最後のIO操作のエラーコードを取得します。</p>
+                        <ul>
+                            <li><strong>戻り値</strong>: エラーコード（int）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: ファイルがオープンしていない場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>close()</h4>
+                        <p>ファイルをクローズします。</p>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>__enter__() / __exit__()</h4>
+                        <p>コンテキストマネージャーとして使用できます。</p>
+                        <div class="code-block">
+                            <pre><code>with Enscribe("$VOLUME.SUBVOLUME.FILENAME") as enscribe:
+    data = enscribe.read(1024)
+    enscribe.write(b"New data")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processクラスセクション -->
+            <section id="process" class="content-section">
+                <h2><i class="fas fa-cogs"></i> Process クラス</h2>
+                <div class="card">
+                    <p>プロセス間通信を行うクラスです。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>Process(process_name)</code>
+                    </div>
+                    <ul>
+                        <li><strong>process_name</strong> (str): 通信対象のプロセス名</li>
+                    </ul>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>open()</h4>
+                        <p>プロセスをオープンします。</p>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: プロセスのオープンに失敗した場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>write(message)</h4>
+                        <p>WRITEXを使用してメッセージを送信します。</p>
+                        <ul>
+                            <li><strong>message</strong> (bytes): 送信するメッセージ</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: メッセージ送信に失敗した場合</li>
+                            <li><strong>TypeError</strong>: 引数の型が無効な場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>service(message, max_response_length=1024)</h4>
+                        <p>WRITEREADXを使用してメッセージを送信し、応答を受信します。</p>
+                        <ul>
+                            <li><strong>message</strong> (bytes): 送信するメッセージ</li>
+                            <li><strong>max_response_length</strong> (int, optional): 最大応答長（デフォルト: 1024）</li>
+                            <li><strong>戻り値</strong>: 受信した応答メッセージ（bytes）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: メッセージ送信/受信に失敗した場合</li>
+                            <li><strong>TypeError</strong>: 引数の型が無効な場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>close()</h4>
+                        <p>プロセスをクローズします。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Currentクラスセクション -->
+            <section id="current" class="content-section">
+                <h2><i class="fas fa-exchange-alt"></i> Current クラス</h2>
+                <div class="card">
+                    <p>TMFトランザクション制御を行うクラスです。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>Current()</code>
+                    </div>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>begin()</h4>
+                        <p>トランザクションを開始します。</p>
+            </div>
+                    
+                    <div class="method-doc">
+                        <h4>commit()</h4>
+                        <p>トランザクションをコミットします。</p>
+        </div>
+
+                    <div class="method-doc">
+                        <h4>rollback()</h4>
+                        <p>トランザクションをロールバックします。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TACLクラスセクション -->
+            <section id="tacl" class="content-section">
+                <h2><i class="fas fa-terminal"></i> TACL クラス</h2>
+                <div class="card">
+                    <p>TACLコマンド、プログラム、マクロを実行するクラスです。NonStopサーバのOSS環境でTACLコマンドを実行できます。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>TACL()</code>
+                    </div>
+                    
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>command(command_str)</h4>
+                        <p>NonStopサーバ固有のコマンドを実行します。</p>
+                        <ul>
+                            <li><strong>command_str</strong> (str): 実行するコマンド文字列</li>
+                            <li><strong>戻り値</strong>: コマンドの出力（str）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: コマンド実行に失敗した場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>program(program_file, *args)</h4>
+                        <p>プログラムファイルを実行します（引数付き）。</p>
+                        <ul>
+                            <li><strong>program_file</strong> (str): 実行するプログラムファイル</li>
+                            <li><strong>*args</strong>: プログラムに渡す引数（エスケープ処理なし）</li>
+                            <li><strong>戻り値</strong>: プログラムの出力（str）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: プログラム実行に失敗した場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>run(macro_file)</h4>
+                        <p>マクロファイルを実行します。</p>
+                        <ul>
+                            <li><strong>macro_file</strong> (str): 実行するマクロファイル</li>
+                            <li><strong>戻り値</strong>: マクロの出力（str）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: マクロ実行に失敗した場合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="method-doc">
+                        <h4>obey(obey_file)</h4>
+                        <p>Obeyファイルを実行します。</p>
+                        <ul>
+                            <li><strong>obey_file</strong> (str): 実行するObeyファイル</li>
+                            <li><strong>戻り値</strong>: Obeyファイルの出力（str）</li>
+                        </ul>
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: Obeyファイル実行に失敗した場合</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SQLMPクラスセクション -->
+            <section id="sqlmp" class="content-section">
+                <h2><i class="fas fa-database"></i> SQLMP クラス</h2>
+                <div class="card">
+                    <p>SQLCIを使用してSQL/MPクエリを実行するクラスです。Guardian環境でSQLCIを利用してクエリを実行し、結果を取得します。</p>
+                    
+                    <h3>コンストラクタ</h3>
+                    <div class="method-signature">
+                        <code>SQLMP()</code>
+        </div>
+
+                    <h3>メソッド</h3>
+                    
+                    <div class="method-doc">
+                        <h4>execute(volume_subvolume, queries)</h4>
+                        <p>SQL/MPクエリを実行します。</p>
+                        <ul>
+                            <li><strong>volume_subvolume</strong> (str): ワークファイルを配置するボリューム/サブボリューム（例: "$VOLUME.SUBVOLUME"）</li>
+                            <li><strong>queries</strong> (str/list): 実行するSQL/MPクエリ（単一または複数）</li>
+                            <li><strong>戻り値</strong>: SQLCIの実行結果（str）</li>
+                        </ul>
+                        
+                        
+                        <h5>例外</h5>
+                        <ul>
+                            <li><strong>RuntimeError</strong>: クエリ実行に失敗した場合</li>
+            </ul>
+        </div>
+    </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

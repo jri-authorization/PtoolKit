@@ -1,0 +1,387 @@
+/* PtoolKit Documentation Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* サイドバー */
+.sidebar {
+    width: 300px;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #34495e;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #ecf0f1;
+}
+
+.sidebar-header h1 i {
+    margin-right: 10px;
+    color: #3498db;
+}
+
+.version {
+    font-size: 12px;
+    color: #bdc3c7;
+    font-style: italic;
+}
+
+.nav-section {
+    margin-bottom: 30px;
+}
+
+.nav-section h3 {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3498db;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 3px solid #3498db;
+    margin-bottom: 10px;
+}
+
+.nav-section h3 i {
+    margin-right: 8px;
+}
+
+.nav-section ul {
+    list-style: none;
+}
+
+.nav-section ul li {
+    margin-bottom: 5px;
+}
+
+.nav-section ul li a {
+    display: block;
+    padding: 8px 20px 8px 35px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.nav-section ul li a:hover {
+    background-color: #34495e;
+    color: #3498db;
+    border-left-color: #3498db;
+    padding-left: 40px;
+}
+
+/* メインコンテンツ */
+.main-content {
+    flex: 1;
+    margin-left: 300px;
+    padding: 30px;
+    max-width: calc(100vw - 300px);
+}
+
+.page-header {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+.page-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* コンテンツセクション */
+.content-section {
+    margin-bottom: 40px;
+}
+
+.content-section h2 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #3498db;
+    display: flex;
+    align-items: center;
+}
+
+.content-section h2 i {
+    margin-right: 15px;
+    color: #3498db;
+}
+
+.content-section h3 {
+    font-size: 22px;
+    color: #34495e;
+    margin: 25px 0 15px;
+    padding-left: 15px;
+    border-left: 4px solid #3498db;
+}
+
+.content-section h4 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin: 20px 0 10px;
+    font-weight: 600;
+}
+
+/* カード */
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.card p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+.card ul {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.card ul li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+/* メソッドドキュメント */
+.method-doc {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.method-doc h4 {
+    color: #2c3e50;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+}
+
+.method-signature {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    margin: 15px 0;
+    border-left: 5px solid #3498db;
+}
+
+/* コードブロック */
+.code-block {
+    background: #2c3e50;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.code-block code {
+    color: #ecf0f1;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* トラブルシューティング */
+.trouble-item {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.trouble-item h4 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.trouble-item p {
+    margin-bottom: 8px;
+}
+
+.trouble-item strong {
+    color: #856404;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 20px;
+    }
+    
+    .container {
+        flex-direction: column;
+    }
+    
+    .page-header {
+        padding: 20px;
+    }
+    
+    .page-header h1 {
+        font-size: 28px;
+    }
+    
+    .page-header p {
+        font-size: 16px;
+    }
+}
+
+/* スクロールバーのスタイリング */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #34495e;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #3498db;
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #2980b9;
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ハイライト */
+.highlight {
+    background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* 注意事項ボックス */
+.note-box {
+    background: #e3f2fd;
+    border: 1px solid #2196f3;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.note-box h4 {
+    color: #1976d2;
+    margin-bottom: 10px;
+}
+
+.note-box p {
+    color: #1565c0;
+    margin-bottom: 0;
+}
+
+/* 警告ボックス */
+.warning-box {
+    background: #fff3e0;
+    border: 1px solid #ff9800;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.warning-box h4 {
+    color: #f57c00;
+    margin-bottom: 10px;
+}
+
+.warning-box p {
+    color: #ef6c00;
+    margin-bottom: 0;
+}
+
+/* 成功ボックス */
+.success-box {
+    background: #e8f5e8;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.success-box h4 {
+    color: #388e3c;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    color: #2e7d32;
+    margin-bottom: 0;
+} 

@@ -1,0 +1,37 @@
+[run]
+# Only measure coverage for the main PtoolKit package (use module name, not path)
+source = PtoolKit
+omit = 
+    */tests/*
+    */examples/*
+    */__init__.py
+    */dll/*
+    */macros/*
+
+[report]
+# Show only the main source files in coverage report
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if self.debug:
+    if settings.DEBUG
+    raise AssertionError
+    raise NotImplementedError
+    if 0:
+    if __name__ == .__main__.:
+    class .*\bProtocol\):
+    @(abc\.)?abstractmethod
+
+# Show missing lines
+show_missing = True
+
+# Set minimum coverage threshold
+fail_under = 80
+
+[html]
+# HTML report directory
+directory = htmlcov
+
+[xml]
+# XML report file
+output = coverage.xml

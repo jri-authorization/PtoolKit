@@ -1,0 +1,13 @@
+?TACL MACRO
+#FRAME
+#SET #INFORMAT TACL
+#PUSH OUTLOG
+INLPREFIX +
+SQLCI/INLINE, OUTV OUTLOG/
+----- ここにユーザ指定のクエリを記載する -----
+----- ここにユーザ指定のクエリを記載する -----
+----- ここにユーザ指定のクエリを記載する -----
++ EXIT
+
+#OUTPUTV OUTLOG
+#UNFRAME 
